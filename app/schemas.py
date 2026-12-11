@@ -17,6 +17,12 @@ class Status(str, Enum):
     offer = "offer"
     rejected = "rejected"
 
+class SortOption(str, Enum):
+    newest = "newest"
+    oldest = "oldest"
+    company = "company"
+    deadline = "deadline"
+
 
 # Shared fields
 class ApplicationBase(BaseModel):

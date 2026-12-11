@@ -3,6 +3,7 @@ const listEl = document.getElementById("list");
 const searchInput = document.getElementById("search");
 const statusFilter = document.getElementById("filter-status");
 const typeFilter = document.getElementById("filter-type");
+const sortSelect = document.getElementById("sort");
 
 // ---------- 2. Load the stats and show them in the cards ----------
 async function loadStats() {
@@ -23,7 +24,7 @@ async function loadApplications() {
   if (search) params.set("search", search);
   if (statusFilter.value) params.set("status", statusFilter.value);
   if (typeFilter.value) params.set("opportunity_type", typeFilter.value);
-
+  params.set("sort", sortSelect.value);
   const response = await fetch("/applications/?" + params);
   const applications = await response.json();
   showApplications(applications);
@@ -135,6 +136,7 @@ function createCard(app) {
 searchInput.addEventListener("input", loadApplications);
 statusFilter.addEventListener("change", loadApplications);
 typeFilter.addEventListener("change", loadApplications);
+sortSelect.addEventListener("change", loadApplications);
 
 // ---------- 7. Load the stats and the list together ----------
 function refresh() {

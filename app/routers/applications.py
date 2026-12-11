@@ -7,6 +7,13 @@ from ..database import get_db
 
 router = APIRouter(prefix="/applications", tags=["Applications"])
 
+# Which database order to use for each sort choice
+SORT_ORDER = {
+    "newest": models.Application.created_at.desc(),
+    "oldest": models.Application.created_at.asc(),
+    "company": func.lower(models.Application.company).asc(),
+    "deadline": models.Application.deadline.asc().nulls_last(),
+}
 
 # Helper: find an application or return a 404 error
 def get_application_or_404(application_id: int, db: Session) -> models.Application:
@@ -32,6 +39,7 @@ def list_applications(
     status: schemas.Status | None = None,
     opportunity_type: schemas.OpportunityType | None = None,
     search: str | None = None,
+    sort: schemas.SortOption = schemas.SortOption.newest,
     skip: int = Query(0, ge=0),
     limit: int = Query(20, ge=1, le=100),
     db: Session = Depends(get_db),
@@ -52,7 +60,7 @@ def list_applications(
         )
 
     return (
-        query.order_by(models.Application.created_at.desc())
+       query.order_by(SORT_ORDER[sort.value])
         .offset(skip)
         .limit(limit)
         .all()
