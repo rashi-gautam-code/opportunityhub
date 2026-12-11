@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpportunityHub</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>OpportunityHub</h1>
+    <p>Track every internship and job application in one place</p>
+  </header>
+
+  <main class="container">
+        <section class="stats">
+      <div class="stat-card">
+        <span class="stat-label">Total</span>
+        <span class="stat-value" id="stat-total">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Applied</span>
+        <span class="stat-value" id="stat-applied">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Interviews</span>
+        <span class="stat-value" id="stat-interview">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Offers</span>
+        <span class="stat-value" id="stat-offer">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Response rate</span>
+        <span class="stat-value" id="stat-rate">0%</span>
+      </div>
+    </section>
+
+    <div class="layout">
+            <section class="card">
+        <h2 id="form-title">Add an application</h2>
+        <form id="app-form">
+          <label>Company *
+            <input name="company" required maxlength="100" placeholder="e.g. Google">
+          </label>
+          <label>Role *
+            <input name="role" required maxlength="100" placeholder="e.g. Backend Intern">
+          </label>
+          <div class="row">
+            <label>Type *
+              <select name="opportunity_type">
+                <option value="internship">Internship</option>
+                <option value="job">Job</option>
+              </select>
+            </label>
+            <label>Status
+              <select name="status">
+                <option value="wishlist">Wishlist</option>
+                <option value="applied">Applied</option>
+                <option value="interview">Interview</option>
+                <option value="offer">Offer</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label>Location
+              <input name="location" placeholder="e.g. Remote">
+            </label>
+            <label>Applied on
+              <input name="applied_date" type="date">
+            </label>
+          </div>
+          <label>Job link
+            <input name="job_link" type="url" placeholder="https://...">
+          </label>
+          <label>Notes
+            <textarea name="notes" rows="3"></textarea>
+          </label>
+          <p id="form-message" class="message"></p>
+          <div class="buttons">
+            <button type="submit" id="submit-btn">Add application</button>
+            <button type="button" id="cancel-btn" class="secondary" hidden>Cancel</button>
+          </div>
+        </form>
+      </section>
+
+            <section class="card">
+        <h2>My applications</h2>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Search company or role">
+          <select id="filter-status">
+            <option value="">All statuses</option>
+            <option value="wishlist">Wishlist</option>
+            <option value="applied">Applied</option>
+            <option value="interview">Interview</option>
+            <option value="offer">Offer</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <select id="filter-type">
+            <option value="">All types</option>
+            <option value="internship">Internship</option>
+            <option value="job">Job</option>
+          </select>
+        </div>
+        <div id="list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>    
