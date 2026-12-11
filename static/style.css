@@ -204,6 +204,16 @@ button.small {
   margin-bottom: 12px;
 }
 
+.app-item.due-soon {
+  border-color: #f59e0b;
+  background: #fffbeb;   /* light orange */
+}
+
+.app-item.overdue {
+  border-color: #ef4444;
+  background: #fef2f2;   /* light red */
+}
+
 .app-head {
   display: flex;
   justify-content: space-between;

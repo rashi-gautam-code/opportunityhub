@@ -17,5 +17,6 @@ class Application(Base):
     location: Mapped[str | None] = mapped_column(String(100))
     job_link: Mapped[str | None] = mapped_column(String(300))
     applied_date: Mapped[date | None] = mapped_column(Date)
+    deadline: Mapped[date | None] = mapped_column(Date)   
     notes: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())

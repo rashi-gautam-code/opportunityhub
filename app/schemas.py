@@ -29,6 +29,7 @@ class ApplicationBase(BaseModel):
     location: str | None = None
     job_link: str | None = None
     applied_date: date | None = None
+    deadline: date | None = None
     notes: str | None = None
 
 
@@ -48,6 +49,7 @@ class ApplicationUpdate(BaseModel):
     location: str | None = None
     job_link: str | None = None
     applied_date: date | None = None
+    deadline: date | None = None
     notes: str | None = None
 
 

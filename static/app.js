@@ -73,6 +73,19 @@ function createCard(app) {
   const details = [];
   if (app.location) details.push("📍 " + app.location);
   if (app.applied_date) details.push("📅 " + app.applied_date);
+  if (app.deadline) {
+    const daysLeft = daysUntil(app.deadline);
+    details.push("⏰ Apply by " + app.deadline);
+
+    // Only warn if you haven't applied yet (still on the wishlist)
+    if (app.status === "wishlist" && daysLeft < 0) {
+      card.classList.add("overdue");
+      details.push("❗ Deadline passed");
+    } else if (app.status === "wishlist" && daysLeft <= 3) {
+      card.classList.add("due-soon");
+      details.push("⚠️ " + daysLeft + " day(s) left");
+    }
+  }
   if (app.notes) details.push("📝 " + app.notes);
   meta.textContent = details.join("   ");
 
@@ -229,4 +242,12 @@ async function deleteApplication(id, company) {
   await fetch("/applications/" + id, { method: "DELETE" });
   if (editingId === id) resetForm();
   refresh();
+}
+
+// ---------- 12. How many days from today until a date like "2026-12-13" ----------
+function daysUntil(dateText) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);                       // midnight today
+  const target = new Date(dateText + "T00:00:00");  // midnight on that date
+  return Math.round((target - today) / 86400000);   // 86400000 ms = 1 day
 }
